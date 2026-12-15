@@ -1,0 +1,14 @@
+# Compiled Java files
+bin/
+*.class
+
+# Local VS Code configuration
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
