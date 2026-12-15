@@ -8,6 +8,7 @@ import models.Ward;
 import models.EmergencyPatient;
 
 import repository.HospitalRepository;
+import utils.Validation;
 
 public class Hospital {
 
@@ -27,6 +28,14 @@ public class Hospital {
     public boolean addPatient(Patient patient) {
 
         if (patient == null) {
+            return false;
+        }
+
+        if (!Validation.isValidPatientId(patient.getPatientId())
+                || !Validation.isValidText(patient.getName())
+                || !Validation.isValidAge(patient.getAge())
+                || !Validation.isValidText(patient.getIllness())) {
+
             return false;
         }
 
@@ -59,6 +68,13 @@ public class Hospital {
             return false;
         }
 
+        if (!Validation.isValidText(name)
+                || !Validation.isValidAge(age)
+                || !Validation.isValidText(illness)) {
+
+            return false;
+        }
+
         patient.setName(name);
         patient.setAge(age);
         patient.setIllness(illness);
@@ -87,7 +103,12 @@ public class Hospital {
     }
 
     public ArrayList<Patient> searchPatients(String keyword) {
-        return patients.search(keyword);
+
+        if (Validation.isEmpty(keyword)) {
+            return new ArrayList<>();
+        }
+
+        return patients.search(keyword.trim());
     }
 
     // ==================== DOCTOR MANAGEMENT ====================
@@ -95,6 +116,13 @@ public class Hospital {
     public boolean addDoctor(Doctor doctor) {
 
         if (doctor == null) {
+            return false;
+        }
+
+        if (!Validation.isValidDoctorId(doctor.getDoctorId())
+                || !Validation.isValidText(doctor.getName())
+                || !Validation.isValidText(doctor.getSpecialization())) {
+
             return false;
         }
 
@@ -124,6 +152,12 @@ public class Hospital {
         Doctor doctor = findDoctorById(doctorId);
 
         if (doctor == null) {
+            return false;
+        }
+
+        if (!Validation.isValidText(name)
+                || !Validation.isValidText(specialization)) {
+
             return false;
         }
 
@@ -160,6 +194,12 @@ public class Hospital {
     // ==================== WARD MANAGEMENT ====================
 
     public boolean addWard(String wardNumber, String doctorId) {
+
+        if (!Validation.isValidWardNumber(wardNumber)
+                || !Validation.isValidDoctorId(doctorId)) {
+
+            return false;
+        }
 
         if (findWardByNumber(wardNumber) != null) {
             return false;
